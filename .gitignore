@@ -1,0 +1,43 @@
+﻿# Virtual environments
+venv/
+.venv/
+myenv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Databases
+*.sqlite3
+*.db
+
+# Sensitive configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Large datasets
+BRFSS*.csv
+brfss2022.csv
+
+# Temporary and backup files
+*_before_bulk.*
+*_old.py
+~$*
+*.tmp
+
+# Generated artifacts
+catboost_info/
+mlartifacts/
+mlruns/
+.dvc/cache/
+
+# IDE files
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

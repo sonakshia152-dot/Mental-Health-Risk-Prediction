@@ -1,0 +1,2 @@
+Model,Features,Accuracy,Macro_F1,Balanced_Accuracy
+Expanded CatBoost,36,0.806521888687596,0.5234997231302034,0.5283357372111049

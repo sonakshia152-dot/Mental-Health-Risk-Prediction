@@ -1,0 +1,1850 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindLens AI | Wellness Explorer</title>
+
+<style>
+:root {
+    --lavender: #DDD5EE;
+    --peach: #F2D6C9;
+    --purple: #65517E;
+    --dark: #352842;
+    --white: #FAF8FC;
+    --muted: #776D82;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: var(--white);
+    color: var(--dark);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #ffffffcc;
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #e9e2ef;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--purple);
+    cursor: pointer;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--purple);
+    margin-left: 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 24px;
+}
+
+.hero {
+    min-height: 490px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 55px;
+    border-radius: 35px;
+    background: linear-gradient(
+        120deg, #DDD5EE, #F2D6C9
+    );
+    overflow: hidden;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: var(--purple);
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 22px 0;
+}
+
+h2 {
+    font-size: 28px;
+    margin-top: 0;
+}
+
+p {
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+button {
+    border: none;
+    border-radius: 15px;
+    padding: 16px 25px;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.primary {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 8px 22px #65517e30;
+}
+
+.secondary {
+    background: #eee8f4;
+    color: var(--purple);
+}
+
+.art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+}
+
+.orbit {
+    width: 290px;
+    height: 290px;
+    border: 1px solid #ffffffaa;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    animation: breathe 5s infinite ease-in-out;
+}
+
+.inner-orbit {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: #ffffff66;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 70px #ffffff88;
+}
+
+.art svg {
+    width: 155px;
+}
+
+.float-card {
+    position: absolute;
+    background: #ffffffdd;
+    border-radius: 18px;
+    padding: 14px 20px;
+    box-shadow: 0 12px 30px #65517e18;
+    font-size: 13px;
+    animation: float 4s infinite ease-in-out;
+}
+
+.float-one {
+    top: 25px;
+    right: 0;
+}
+
+.float-two {
+    bottom: 15px;
+    left: 0;
+    animation-delay: 1s;
+}
+
+@keyframes breathe {
+    50% { transform: scale(1.07); }
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.features, .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.feature-card, .metric {
+    background: white;
+    border: 1px solid #eae3f0;
+    border-radius: 24px;
+    padding: 27px;
+    transition: 0.25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px #65517e15;
+}
+
+.feature-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    margin: 8px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.panel {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    border: 1px solid #eae3f0;
+    box-shadow: 0 15px 50px #65517e0c;
+    animation: appear 0.5s ease;
+}
+
+.progress-track {
+    background: #eee8f4;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg, #9b83bc, #e4ac9c
+    );
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+.step-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 30px;
+}
+
+.step-label {
+    flex: 1;
+    text-align: center;
+    padding: 10px 4px;
+    font-size: 12px;
+    border-radius: 10px;
+    background: #f6f3f9;
+    color: var(--muted);
+}
+
+.step-label.active {
+    background: var(--lavender);
+    color: var(--purple);
+    font-weight: bold;
+}
+
+.question-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.question {
+    padding: 22px;
+    background: #faf8fc;
+    border: 1px solid #eee8f4;
+    border-radius: 18px;
+}
+
+.question label {
+    display: block;
+    font-size: 15px;
+    font-weight: 650;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+select, input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd5ee;
+    background: white;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: 12px;
+    outline: none;
+}
+
+select:focus, input:focus {
+    border-color: #9b83bc;
+    box-shadow: 0 0 0 4px #ddd5ee66;
+}
+
+.choices {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.choice {
+    flex: 1;
+    background: white;
+    border: 1px solid #ddd5ee;
+    color: var(--purple);
+    padding: 12px;
+    font-size: 13px;
+}
+
+.choice.selected {
+    background: var(--lavender);
+    border-color: var(--purple);
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 15px;
+}
+
+.result-panel {
+    text-align: center;
+    padding: 50px 30px;
+}
+
+.result-circle {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 25px auto;
+    font-size: 30px;
+    font-weight: bold;
+    background: var(--lavender);
+    box-shadow: 0 0 0 12px #f4eff9;
+}
+
+.metric strong {
+    font-size: 35px;
+    color: var(--purple);
+}
+
+.metric p {
+    margin-bottom: 0;
+}
+
+.chart-row {
+    margin: 20px 0;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.bar-track {
+    height: 13px;
+    background: #f0ebf5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg, #a28bc4, #d5c5e9
+    );
+}
+
+.notice {
+    padding: 20px;
+    background: #f4edf8;
+    border-radius: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.error {
+    color: #a32d4c;
+    margin-top: 15px;
+}
+
+@media (max-width: 760px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 30px;
+    }
+
+    .features, .metrics, .question-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    nav {
+        padding: 18px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 12px;
+    }
+
+    .step-label {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand" onclick="showPage('home')">
+        ✳ MindLens AI
+    </div>
+
+    <div>
+        <a href="#" onclick="showPage('home'); return false;">
+            Home
+        </a>
+        <a href="#" onclick="showPage('assessment'); return false;">
+            Assessment
+        </a>
+        <a href="#" onclick="showPage('bulk'); return false;">
+    Bulk Assessment
+</a>
+        <a href="#" onclick="showPage('insights'); return false;">
+            AI Insights
+        </a>
+        <a href="#" onclick="showPage('about'); return false;">
+            About
+        </a>
+    </div>
+</nav>
+
+<main class="container">
+
+<!-- HOME PAGE -->
+
+<section id="home">
+
+    <div class="hero">
+        <div>
+            <div class="eyebrow">
+                INTELLIGENCE MEETS WELLNESS
+            </div>
+
+            <h1>Your mind<br>matters.</h1>
+
+            <p>
+                Explore the relationship between health,
+                lifestyle and mental wellbeing through
+                an interactive machine learning prototype.
+            </p>
+
+            <button class="primary"
+                    onclick="showPage('assessment')">
+                Begin your assessment →
+            </button>
+
+            <p style="font-size:12px">
+                Educational prototype · Not a diagnosis
+            </p>
+        </div>
+
+        <div class="art">
+            <div class="orbit">
+                <div class="inner-orbit">
+
+                    <svg viewBox="0 0 200 200"
+                         fill="none"
+                         aria-label="Abstract wellness illustration">
+
+                        <circle cx="100" cy="100" r="85"
+                                fill="#DDD5EE"/>
+
+                        <path d="M100 160 C35 115 35 55
+                                 78 65 C92 68 100 85
+                                 100 85 C100 85 108 68
+                                 122 65 C165 55 165 115
+                                 100 160Z"
+                              fill="#F2D6C9"
+                              stroke="#65517E"
+                              stroke-width="3"/>
+
+                        <path d="M100 140 V42
+                                 M100 80 Q65 75 60 40
+                                 Q95 38 100 80
+                                 M100 65 Q140 65 145 28
+                                 Q110 28 100 65"
+                              stroke="#65517E"
+                              stroke-width="3"
+                              stroke-linecap="round"/>
+
+                        <circle cx="42" cy="100" r="5"
+                                fill="#ffffff"/>
+
+                        <circle cx="160" cy="125" r="7"
+                                fill="#ffffff"/>
+                    </svg>
+
+                </div>
+            </div>
+
+            <div class="float-card float-one">
+                ✨ AI-powered insights
+            </div>
+
+            <div class="float-card float-two">
+                ♡ Explore your wellbeing
+            </div>
+        </div>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">🌿</div>
+            <h3>Guided assessment</h3>
+            <p>
+                Explore 31 health and lifestyle features
+                through five interactive sections.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Intelligent predictions</h3>
+            <p>
+                Powered by our threshold-optimized
+                CatBoost classification model.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Transparent AI</h3>
+            <p>
+                Explore actual evaluation metrics and
+                our ten model experiments.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ASSESSMENT PAGE -->
+
+<section id="assessment" class="hidden">
+
+    <div class="panel">
+
+        <div class="eyebrow">YOUR WELLNESS JOURNEY</div>
+
+        <h2 style="margin-top:15px">
+            Personal Wellness Assessment
+        </h2>
+
+        <p>
+            Answer each section at your own pace.
+            You may skip questions. Missing responses
+            can make predictions less reliable.
+        </p>
+
+        <div id="stepText"></div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 id="progressFill"></div>
+        </div>
+
+        <div class="step-labels" id="stepLabels"></div>
+
+        <form id="assessmentForm">
+
+            <h2 id="sectionTitle"></h2>
+
+            <p id="sectionDescription"></p>
+
+            <div class="question-grid"
+                 id="questions"></div>
+
+            <div class="actions">
+
+                <button type="button"
+                        class="secondary"
+                        onclick="previousStep()">
+                    ← Back
+                </button>
+
+                <button type="submit"
+                        class="primary"
+                        id="nextButton">
+                    Continue →
+                </button>
+
+            </div>
+
+            <div class="error" id="errorMessage"
+                 role="alert"></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- RESULT PAGE -->
+
+<section id="results" class="hidden">
+
+    <div class="panel result-panel">
+
+        <div class="eyebrow">ASSESSMENT COMPLETE</div>
+
+        <h1 style="font-size:46px">
+            Your AI result
+        </h1>
+
+        <div class="result-circle" id="resultCategory">
+            --
+        </div>
+
+        <h2 id="resultHeading"></h2>
+
+        <p id="resultMessage"></p>
+
+        <p id="completionMessage"></p>
+
+        <div class="notice">
+            This category estimates a survey-based mental
+            health label. It is not a diagnosis or a
+            prediction of future illness. A Low result
+            does not rule out mental health concerns.
+            The model has not been clinically validated.
+        </div>
+
+        <div class="actions">
+
+            <button class="secondary"
+                    onclick="restartAssessment()">
+                Start again
+            </button>
+
+            <button class="primary"
+                    onclick="showPage('insights')">
+                Explore AI insights →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- BULK ASSESSMENT PAGE -->
+
+<section id="bulk" class="hidden">
+
+    <div class="panel">
+
+        <div class="eyebrow">GROUP WELLNESS ANALYSIS</div>
+
+        <h2 style="margin-top:15px">
+            Bulk Mental Wellness Assessment
+        </h2>
+
+        <p>
+            Upload a CSV file to generate mental wellness
+            predictions for multiple individuals together.
+            Maximum 1000 records per assessment.
+        </p>
+
+        <button class="secondary"
+                onclick="downloadTemplate()">
+            Download CSV Template
+        </button>
+
+        <div class="question" style="margin-top:25px">
+
+            <label>Select CSV File</label>
+
+            <input type="file"
+                   id="bulkFile"
+                   accept=".csv">
+
+        </div>
+
+        <button class="primary"
+                id="bulkButton"
+                style="margin-top:20px"
+                onclick="generateBatchPrediction()">
+            Generate Batch Predictions
+        </button>
+
+        <div class="error" id="bulkError"></div>
+
+        <div id="bulkResults" class="hidden">
+
+            <h2 style="margin-top:35px">
+                Assessment Summary
+            </h2>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <strong id="bulkTotal">0</strong>
+                    <p>Total Individuals</p>
+                </div>
+
+                <div class="metric">
+                    <strong id="bulkLow"
+                            style="color:#54865A">0</strong>
+                    <p>Low Category</p>
+                </div>
+
+                <div class="metric">
+                    <strong id="bulkModerate"
+                            style="color:#B88B45">0</strong>
+                    <p>Moderate Category</p>
+                </div>
+
+                <div class="metric">
+                    <strong id="bulkHigh"
+                            style="color:#B85C72">0</strong>
+                    <p>High Category</p>
+                </div>
+
+            </div>
+
+            <h2 style="margin-top:35px">
+                Individual Predictions
+            </h2>
+
+            <div id="bulkTable"
+                 style="overflow-x:auto; max-height:400px">
+            </div>
+
+            <button class="primary"
+                    style="margin-top:25px"
+                    onclick="downloadBatchResults()">
+                Download Results CSV
+            </button>
+
+        </div>
+
+        <div class="notice">
+            Educational prototype only. Use anonymous
+            or synthetic records for demonstration.
+            Do not upload names or contact details.
+            Predictions are not clinical diagnoses and
+            must not be used for employment, admission
+            or medical decisions.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AI INSIGHTS PAGE -->
+
+<section id="insights" class="hidden">
+
+    <div class="panel">
+
+        <div class="eyebrow">BEHIND THE INTELLIGENCE</div>
+
+        <h2 style="margin-top:15px">
+            Model Performance Dashboard
+        </h2>
+
+        <p>
+            Actual final test results from our selected
+            threshold-optimized CatBoost model.
+        </p>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <strong>78.39%</strong>
+                <p>Test accuracy</p>
+            </div>
+
+            <div class="metric">
+                <strong>53.75%</strong>
+                <p>Macro F1 score</p>
+            </div>
+
+            <div class="metric">
+                <strong>53.97%</strong>
+                <p>Balanced accuracy</p>
+            </div>
+
+            <div class="metric">
+                <strong>436,065</strong>
+                <p>Prepared records</p>
+            </div>
+
+            <div class="metric">
+                <strong>87,213</strong>
+                <p>Test records</p>
+            </div>
+
+            <div class="metric">
+                <strong>31</strong>
+                <p>Selected features</p>
+            </div>
+
+        </div>
+
+        <h2 style="margin-top:40px">
+            Algorithm Exploration
+        </h2>
+
+        <p>Macro F1 comparison across ten experiments.</p>
+
+        <div id="modelChart"></div>
+
+        <div class="notice">
+            Logistic Regression and Random Forest use
+            earlier test results. Other experiments use
+            validation results, so the comparison is not
+            completely like-for-like.
+        </div>
+
+        <h2 style="margin-top:35px">
+            Important Model Features
+        </h2>
+
+        <div id="featureChart"></div>
+
+        <div class="notice">
+            Feature importance indicates model influence,
+            not causation. The model struggles particularly
+            with the Moderate category. Its accuracy is
+            below the majority-class baseline, although
+            its Macro F1 is substantially higher.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section id="about" class="hidden">
+
+    <div class="panel">
+
+        <div class="eyebrow">OUR PROJECT</div>
+
+        <h2 style="margin-top:15px">
+            About MindLens AI
+        </h2>
+
+        <p>
+            MindLens AI is an academic machine learning
+            project developed to explore associations
+            between health, lifestyle and self-reported
+            mental health.
+        </p>
+
+        <h3>Dataset</h3>
+
+        <p>
+            BRFSS 2022 — Behavioral Risk Factor
+            Surveillance System. The original US survey
+            contains 445,132 records and 326 columns.
+        </p>
+
+        <h3>Selected model</h3>
+
+        <p>
+            Threshold-optimized CatBoost with 31 input
+            features. The Moderate class prediction score
+            is multiplied by 1.4 before category selection.
+        </p>
+
+        <h3>Target categories</h3>
+
+        <p>
+            Low: 0–5 poor mental health days.<br>
+            Moderate: 6–14 poor mental health days.<br>
+            High: 15–30 poor mental health days.
+        </p>
+
+        <h3>Technology stack</h3>
+
+        <p>
+            Python · Pandas · NumPy · CatBoost ·
+            Scikit-learn · FastAPI · HTML · CSS · JavaScript
+        </p>
+
+        <h3>Limitations</h3>
+
+        <p>
+            The model uses cross-sectional US survey
+            data and has not been validated for the
+            Indian population. Its predictions must not
+            be used for clinical decisions.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    MindLens AI · Academic Machine Learning Project
+    <br><br>
+    Educational prototype — not a medical diagnostic tool.
+</footer>
+
+<script>
+
+// Common response options
+
+const yesNo = [
+    [1, "Yes"],
+    [2, "No"]
+];
+
+// All 31 model features
+
+const sections = [
+
+    {
+        title: "General wellbeing",
+        short: "Wellbeing",
+        description: "Tell us about your everyday health.",
+        fields: [
+            {
+                id: "GENHLTH",
+                label: "How would you rate your general health?",
+                options: [
+                    [1, "Excellent"],
+                    [2, "Very good"],
+                    [3, "Good"],
+                    [4, "Fair"],
+                    [5, "Poor"]
+                ]
+            },
+            {
+                id: "PHYSHLTH",
+                label: "Poor physical health days in the past 30 days",
+                min: 0, max: 30
+            },
+            {
+                id: "SLEPTIM1",
+                label: "Average hours of sleep per day",
+                min: 1, max: 24
+            },
+            {
+                id: "EXERANY2",
+                label: "Exercised in the past 30 days?",
+                options: yesNo
+            },
+            {
+                id: "ADDEPEV3",
+                label: "Ever diagnosed with a depressive disorder?",
+                options: yesNo
+            },
+            {
+                id: "SMOKE100",
+                label: "Smoked at least 100 cigarettes in your lifetime?",
+                options: yesNo
+            }
+        ]
+    },
+
+    {
+        title: "Personal background",
+        short: "Background",
+        description: "Share some general information about yourself.",
+        fields: [
+            {
+                id: "_AGE80",
+                label: "Age (enter 80 if aged 80 or above)",
+                min: 18, max: 80
+            },
+            {
+                id: "_BMI5",
+                label: "Body Mass Index (BMI)",
+                min: 0.01, max: 100, step: 0.01
+            },
+            {
+                id: "CHILDREN",
+                label: "Number of children under 18 in household",
+                min: 0, max: 87
+            },
+            {
+                id: "MARITAL",
+                label: "Marital status",
+                options: [
+                    [1, "Married"],
+                    [2, "Divorced"],
+                    [3, "Widowed"],
+                    [4, "Separated"],
+                    [5, "Never married"],
+                    [6, "Unmarried couple"]
+                ]
+            },
+            {
+                id: "EDUCA",
+                label: "Highest education level",
+                options: [
+                    [1, "Never attended / kindergarten"],
+                    [2, "Grades 1–8"],
+                    [3, "Grades 9–11"],
+                    [4, "High school graduate"],
+                    [5, "Some college or technical school"],
+                    [6, "College graduate"]
+                ]
+            },
+            {
+                id: "VETERAN3",
+                label: "Ever served on active military duty?",
+                options: yesNo
+            }
+        ]
+    },
+
+    {
+        title: "Social and financial wellbeing",
+        short: "Lifestyle",
+        description: "Explore your living and social circumstances.",
+        fields: [
+            {
+                id: "EMPLOY1",
+                label: "Employment status",
+                options: [
+                    [1, "Employed for wages"],
+                    [2, "Self-employed"],
+                    [3, "Out of work for 1 year or more"],
+                    [4, "Out of work for less than 1 year"],
+                    [5, "Homemaker"],
+                    [6, "Student"],
+                    [7, "Retired"],
+                    [8, "Unable to work"]
+                ]
+            },
+            {
+                id: "INCOME3",
+                label: "Annual household income (USD — original US survey)",
+                options: [
+                    [1, "Under $10,000"],
+                    [2, "$10,000–14,999"],
+                    [3, "$15,000–19,999"],
+                    [4, "$20,000–24,999"],
+                    [5, "$25,000–34,999"],
+                    [6, "$35,000–49,999"],
+                    [7, "$50,000–74,999"],
+                    [8, "$75,000–99,999"],
+                    [9, "$100,000–149,999"],
+                    [10, "$150,000–199,999"],
+                    [11, "$200,000 or more"]
+                ]
+            },
+            {
+                id: "RENTHOM1",
+                label: "Housing status",
+                options: [
+                    [1, "Own"],
+                    [2, "Rent"],
+                    [3, "Other arrangement"]
+                ]
+            },
+            {
+                id: "MEDCOST1",
+                label: "Unable to see a doctor due to cost in the past year?",
+                options: yesNo
+            },
+            {
+                id: "DIFFALON",
+                label: "Difficulty doing errands alone due to a condition?",
+                options: yesNo
+            }
+        ]
+    },
+
+    {
+        title: "Medical history",
+        short: "Health",
+        description: "Have you ever been told you have any of these conditions?",
+        fields: [
+            {
+                id: "DIABETE4",
+                label: "Diabetes status",
+                options: [
+                    [1, "Yes"],
+                    [2, "Only during pregnancy"],
+                    [3, "No"],
+                    [4, "Prediabetes or borderline"]
+                ]
+            },
+            {
+                id: "ASTHMA3",
+                label: "Asthma",
+                options: yesNo
+            },
+            {
+                id: "CVDINFR4",
+                label: "Heart attack",
+                options: yesNo
+            },
+            {
+                id: "CVDCRHD4",
+                label: "Coronary heart disease or angina",
+                options: yesNo
+            },
+            {
+                id: "CVDSTRK3",
+                label: "Stroke",
+                options: yesNo
+            },
+            {
+                id: "CHCCOPD3",
+                label: "COPD, emphysema or chronic bronchitis",
+                options: yesNo
+            },
+            {
+                id: "CHCKDNY2",
+                label: "Kidney disease",
+                options: yesNo
+            },
+            {
+                id: "HAVARTH4",
+                label: "Arthritis or related conditions",
+                options: yesNo
+            },
+            {
+                id: "CHCSCNC1",
+                label: "Skin cancer",
+                options: yesNo
+            },
+            {
+                id: "CHCOCNC1",
+                label: "Other types of cancer",
+                options: yesNo
+            }
+        ]
+    },
+
+    {
+        title: "Daily functioning",
+        short: "Functioning",
+        description: "Complete the final section of your assessment.",
+        fields: [
+            {
+                id: "DEAF",
+                label: "Deafness or serious difficulty hearing?",
+                options: yesNo
+            },
+            {
+                id: "BLIND",
+                label: "Blindness or serious difficulty seeing?",
+                options: yesNo
+            },
+            {
+                id: "DIFFWALK",
+                label: "Serious difficulty walking or climbing stairs?",
+                options: yesNo
+            },
+            {
+                id: "DIFFDRES",
+                label: "Difficulty dressing or bathing?",
+                options: yesNo
+            }
+        ]
+    }
+];
+
+let currentStep = 0;
+let answers = {};
+
+const allFields = sections.flatMap(s => s.fields);
+
+// Initialize all answers as missing
+
+function initializeAnswers() {
+    answers = {};
+
+    allFields.forEach(field => {
+        answers[field.id] = null;
+    });
+}
+
+initializeAnswers();
+
+// Page navigation
+
+function showPage(page) {
+
+    ["home", "assessment", "results",
+     "insights", "about", "bulk"].forEach(id => {
+
+        document.getElementById(id)
+            .classList.add("hidden");
+    });
+
+    document.getElementById(page)
+        .classList.remove("hidden");
+
+    if (page === "assessment") {
+        renderStep();
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Render assessment section
+
+function renderStep() {
+
+    const section = sections[currentStep];
+
+    document.getElementById("stepText").textContent =
+        `Step ${currentStep + 1} of ${sections.length}`;
+
+    document.getElementById("progressFill").style.width =
+        `${(currentStep + 1) / sections.length * 100}%`;
+
+    document.getElementById("sectionTitle").textContent =
+        section.title;
+
+    document.getElementById("sectionDescription")
+        .textContent = section.description;
+
+    document.getElementById("stepLabels").innerHTML =
+        sections.map((s, index) => `
+            <div class="step-label
+                ${index === currentStep ? "active" : ""}">
+                ${s.short}
+            </div>
+        `).join("");
+
+    const questions = document.getElementById("questions");
+
+    questions.innerHTML = "";
+
+    section.fields.forEach(field => {
+
+        const card = document.createElement("div");
+
+        card.className = "question";
+
+        const label = document.createElement("label");
+
+        label.textContent = field.label;
+        label.htmlFor = field.id;
+
+        card.appendChild(label);
+
+        // Interactive Yes / No cards
+
+        if (field.options === yesNo) {
+
+            const choices = document.createElement("div");
+
+            choices.className = "choices";
+            choices.setAttribute("role", "group");
+            choices.setAttribute("aria-label", field.label);
+
+            [[1, "Yes"], [2, "No"], [null, "Skip"]]
+                .forEach(([value, text]) => {
+
+                    const btn = document.createElement("button");
+
+                    btn.type = "button";
+                    btn.className = "choice";
+                    btn.textContent = text;
+
+                    if (answers[field.id] === value) {
+                        btn.classList.add("selected");
+                    }
+
+                    btn.setAttribute(
+                        "aria-pressed",
+                        answers[field.id] === value
+                    );
+
+                    btn.onclick = () => {
+                        answers[field.id] = value;
+                        renderStep();
+                    };
+
+                    choices.appendChild(btn);
+                });
+
+            card.appendChild(choices);
+
+        } else if (field.options) {
+
+            // Dropdown questions
+
+            const select = document.createElement("select");
+
+            select.id = field.id;
+
+            select.innerHTML =
+                '<option value="">Prefer not to answer</option>';
+
+            field.options.forEach(([value, text]) => {
+
+                const option = document.createElement("option");
+
+                option.value = value;
+                option.textContent = text;
+
+                select.appendChild(option);
+            });
+
+            select.value = answers[field.id] ?? "";
+
+            select.onchange = () => {
+
+                answers[field.id] =
+                    select.value === ""
+                    ? null
+                    : Number(select.value);
+            };
+
+            card.appendChild(select);
+
+        } else {
+
+            // Numerical questions
+
+            const input = document.createElement("input");
+
+            input.type = "number";
+            input.id = field.id;
+            input.min = field.min;
+            input.max = field.max;
+            input.step = field.step || 1;
+
+            input.placeholder =
+                `${field.min}–${field.max} or leave blank`;
+
+            input.value = answers[field.id] ?? "";
+
+            input.oninput = () => {
+
+                answers[field.id] =
+                    input.value === ""
+                    ? null
+                    : Number(input.value);
+            };
+
+            card.appendChild(input);
+        }
+
+        questions.appendChild(card);
+    });
+
+    document.getElementById("nextButton").textContent =
+        currentStep === sections.length - 1
+        ? "Generate AI result ✨"
+        : "Continue →";
+
+    document.getElementById("errorMessage").textContent = "";
+}
+
+// Back button
+
+function previousStep() {
+
+    if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+    } else {
+        showPage("home");
+    }
+}
+
+// Form submission
+
+document.getElementById("assessmentForm")
+    .addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        if (currentStep < sections.length - 1) {
+
+            currentStep++;
+            renderStep();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        } else {
+            await generatePrediction();
+        }
+    });
+
+// Connect to FastAPI
+
+async function generatePrediction() {
+
+    const button = document.getElementById("nextButton");
+    const error = document.getElementById("errorMessage");
+
+    const answered = Object.values(answers)
+        .filter(value => value !== null).length;
+
+    // Prevent predictions with almost no information.
+    // This is a UI safeguard, not a validated threshold.
+
+    if (answered < 20) {
+
+        error.textContent =
+            "Please answer at least 20 of the 31 questions.";
+
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Analyzing responses...";
+    error.textContent = "";
+
+    try {
+
+        const response = await fetch("/predict", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": document.cookie
+            .split("; ")
+            .find(row => row.startsWith("csrftoken="))
+            ?.split("=")[1] || ""
+    },
+    body: JSON.stringify(answers)
+});
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                JSON.stringify(data.detail || data)
+            );
+        }
+
+        const category = data.predicted_category;
+
+        if (!["Low", "Moderate", "High"].includes(category)) {
+            throw new Error("Unexpected prediction category.");
+        }
+
+        displayResult(category, answered);
+
+    } catch (err) {
+
+        error.textContent =
+            "Prediction failed: " + err.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Generate AI result ✨";
+    }
+}
+
+// Display prediction
+
+function displayResult(category, answered) {
+
+    const circle = document.getElementById("resultCategory");
+
+    circle.textContent = category;
+
+    const colours = {
+        Low: "#D9E8D8",
+        Moderate: "#F2D6C9",
+        High: "#EBCAD5"
+    };
+
+    circle.style.background = colours[category];
+
+    document.getElementById("resultHeading").textContent =
+        `${category} predicted category`;
+
+    const messages = {
+
+        Low:
+            "The model associates your responses with the lower survey-based category. This does not rule out mental health concerns.",
+
+        Moderate:
+            "The model associates your responses with the middle survey-based category. Consider speaking with a qualified professional if you have concerns.",
+
+        High:
+            "The model associates your responses with the higher survey-based category. If you are concerned about your wellbeing, consider seeking professional support."
+    };
+
+    document.getElementById("resultMessage").textContent =
+        messages[category];
+
+    document.getElementById("completionMessage").textContent =
+        `${answered} of 31 questions answered.`;
+
+    showPage("results");
+}
+
+// Reset assessment
+
+function restartAssessment() {
+
+    initializeAnswers();
+    currentStep = 0;
+    showPage("assessment");
+}
+
+// Actual model comparison results
+
+const modelResults = [
+    ["Logistic Regression", 50.76],
+    ["Random Forest", 51.54],
+    ["CatBoost Balanced", 50.44],
+    ["CatBoost SqrtBalanced", 52.27],
+    ["XGBoost", 52.12],
+    ["LightGBM", 52.02],
+    ["Corrected CatBoost", 52.19],
+    ["Threshold Optimized CatBoost", 54.16],
+    ["Ordinal Classification", 53.15],
+    ["Expanded CatBoost", 52.35]
+];
+
+const featureImportance = [
+    ["Depression history", 31.11],
+    ["Physical health days", 16.10],
+    ["Age", 13.60],
+    ["Sleep duration", 7.57],
+    ["General health", 6.19]
+];
+
+function renderChart(id, values) {
+
+    document.getElementById(id).innerHTML =
+        values.map(([name, value]) => `
+
+            <div class="chart-row">
+
+                <div class="chart-label">
+                    <span>${name}</span>
+                    <strong>${value.toFixed(2)}%</strong>
+                </div>
+
+                <div class="bar-track">
+                    <div class="bar"
+                         style="width:${value}%">
+                    </div>
+                </div>
+
+            </div>
+
+        `).join("");
+}
+
+renderChart("modelChart", modelResults);
+renderChart("featureChart", featureImportance);
+// BULK ASSESSMENT FUNCTIONALITY
+
+let batchResults = [];
+
+const bulkColumns = allFields.map(field => field.id);
+
+
+// Download CSV file
+function downloadCSV(content, filename) {
+
+    const blob = new Blob(
+        [content],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+
+// Download empty CSV template
+function downloadTemplate() {
+
+    downloadCSV(
+        bulkColumns.join(",") + "\n",
+        "MindLens_CSV_Template.csv"
+    );
+}
+
+
+// Generate batch predictions
+async function generateBatchPrediction() {
+
+    const file = document.getElementById("bulkFile").files[0];
+
+    const error = document.getElementById("bulkError");
+
+    const button = document.getElementById("bulkButton");
+
+    error.textContent = "";
+    batchResults = [];
+
+    document.getElementById("bulkResults")
+        .classList.add("hidden");
+
+    if (!file) {
+        error.textContent = "Please select a CSV file.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Processing records...";
+
+    try {
+
+        const text = await file.text();
+
+        const lines = text.trim().split(/\r?\n/)
+            .filter(line => line.trim() !== "");
+
+        const headers = lines[0].split(",")
+            .map(value => value.trim().replace(/^"|"$/g, ""));
+
+        if (
+            headers.length !== bulkColumns.length ||
+            new Set(headers).size !== headers.length ||
+            !bulkColumns.every(col => headers.includes(col))
+        ) {
+            throw new Error(
+                "Please use the provided 31-column CSV template."
+            );
+        }
+
+        const records = lines.slice(1).map((line, index) => {
+
+            const values = line.split(",")
+                .map(value => value.trim().replace(/^"|"$/g, ""));
+
+            if (values.length !== headers.length) {
+                throw new Error(
+                    "Incorrect column count in row " + (index + 2)
+                );
+            }
+
+            const record = {};
+
+            headers.forEach((header, i) => {
+
+                const value = values[i];
+
+                if (value === "") {
+                    record[header] = null;
+                } else {
+
+                    const number = Number(value);
+
+                    if (!Number.isFinite(number)) {
+                        throw new Error(
+                            "Invalid number in row " + (index + 2)
+                        );
+                    }
+
+                    record[header] = number;
+                }
+            });
+
+            const answered = Object.values(record)
+                .filter(value => value !== null).length;
+
+            if (answered < 20) {
+                throw new Error(
+                    "Row " + (index + 2) +
+                    " must contain at least 20 valid responses."
+                );
+            }
+
+            return record;
+        });
+
+        if (records.length === 0) {
+            throw new Error("CSV file contains no records.");
+        }
+
+        if (records.length > 1000) {
+            throw new Error("Maximum 1000 records allowed.");
+        }
+
+        const response = await fetch("/predict-batch", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": document.cookie
+                    .split("; ")
+                    .find(row => row.startsWith("csrftoken="))
+                    ?.split("=")[1] || ""
+            },
+
+            body: JSON.stringify({ records: records })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                JSON.stringify(data.detail || data.error || data)
+            );
+        }
+
+        batchResults = data.results;
+
+        document.getElementById("bulkTotal").textContent =
+            data.total_records;
+
+        document.getElementById("bulkLow").textContent =
+            data.summary.Low;
+
+        document.getElementById("bulkModerate").textContent =
+            data.summary.Moderate;
+
+        document.getElementById("bulkHigh").textContent =
+            data.summary.High;
+
+        let table = `
+            <table style="width:100%; border-collapse:collapse;">
+                <tr style="background:#DDD5EE;">
+                    <th style="padding:15px;">Person ID</th>
+                    <th style="padding:15px;">Predicted Category</th>
+                </tr>
+        `;
+
+        batchResults.forEach(result => {
+
+            table += `
+                <tr style="border-bottom:1px solid #eee8f4;">
+                    <td style="padding:12px;text-align:center;">
+                        ${result.person_id}
+                    </td>
+                    <td style="padding:12px;text-align:center;">
+                        ${result.predicted_category}
+                    </td>
+                </tr>
+            `;
+        });
+
+        table += "</table>";
+
+        document.getElementById("bulkTable").innerHTML = table;
+
+        document.getElementById("bulkResults")
+            .classList.remove("hidden");
+
+    } catch (err) {
+
+        error.textContent = "Batch assessment failed: " + err.message;
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "Generate Batch Predictions";
+    }
+}
+
+
+// Download prediction results
+function downloadBatchResults() {
+
+    if (batchResults.length === 0) {
+        return;
+    }
+
+    const rows = batchResults.map(result =>
+        `${result.person_id},${result.predicted_category}`
+    );
+
+    const csv = "Person_ID,Predicted_Category\n" +
+        rows.join("\n");
+
+    downloadCSV(csv, "MindLens_Batch_Results.csv");
+}
+</script>
+
+</body>
+</html>

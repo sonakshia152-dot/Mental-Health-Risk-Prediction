@@ -1,0 +1,2 @@
+Model,Features,Test_Records,Moderate_Weight,High_Weight,Accuracy,Macro_F1,Balanced_Accuracy
+Threshold Optimized CatBoost,31,87213,1.4,1.0,0.7839427608269409,0.5374600850955712,0.5396558907910837
