@@ -285,6 +285,13 @@ Remote DVC storage has not been configured. The repository preserves the dataset
 - DVC: https://dvc.org/
 - Docker: https://docs.docker.com/
 
+ ## Project Submission and Resources
+
+The complete project submission includes the final report, presentation, A1 poster, source code, raw and processed datasets, stage-wise reports, and model evaluation results.
+
+[Access Complete Project on Google Drive](https://drive.google.com/drive/folders/1LKA-mW5OaQMZiy6pAJ-NyOYjDBtpbqJL?usp=sharing)
+
+
 ## AI Acknowledgement
 
 AI tools, including ChatGPT, were used for technical guidance, coding assistance, debugging and report preparation. All experimental results and performance metrics presented in this project were obtained through actual model execution and testing.
