@@ -287,7 +287,7 @@ Remote DVC storage has not been configured. The repository preserves the dataset
 
  ## Project Submission and Resources
 
-The complete project submission includes the final report, presentation, A1 poster, source code, raw and processed datasets, stage-wise reports, and model evaluation results.
+The complete project submission includes the final report, presentation, A1 poster, source code, raw and processed datasets, stage-wise reports, and model evaluation results..
 
 [Access Complete Project on Google Drive](https://drive.google.com/drive/folders/1LKA-mW5OaQMZiy6pAJ-NyOYjDBtpbqJL?usp=sharing)
 
