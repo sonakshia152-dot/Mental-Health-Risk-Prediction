@@ -1,7 +1,8 @@
+﻿from pathlib import Path
 import pandas as pd
 
 # Load original dataset
-df = pd.read_csv(r"C:\Users\sonak\OneDrive\Desktop\brfss2022.csv", low_memory=False)
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "raw" / "brfss2022.csv", low_memory=False)
 
 print("\nORIGINAL DATASET DETAILS")
 print("Rows:", df.shape[0])
@@ -62,7 +63,7 @@ feature_report = feature_report.sort_values(
 
 # Save complete feature report
 feature_report.to_csv(
-    "stage3_raw_feature_report.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_raw_feature_report.csv"),
     index=False
 )
 
@@ -97,3 +98,4 @@ selected = feature_report[
 print(selected.to_string(index=False))
 
 print("\nFEATURE REPORT SAVED SUCCESSFULLY")
+

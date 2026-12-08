@@ -1,10 +1,11 @@
+﻿from pathlib import Path
 import pandas as pd
 import numpy as np
 
 from sklearn.model_selection import train_test_split
 
 # Load corrected dataset
-df = pd.read_csv("BRFSS_2022_Corrected.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Corrected.csv")
 
 print("Dataset shape:", df.shape)
 
@@ -135,7 +136,7 @@ print(confusion_matrix(
 print("\nBest iteration:", model.get_best_iteration())
 
 # Save model
-model.save_model("stage3_corrected_catboost.cbm")
+model.save_model(str(Path(__file__).resolve().parents[1] / "models" / "stage3_corrected_catboost.cbm"))
 
 # Save results
 results = pd.DataFrame([{
@@ -147,9 +148,11 @@ results = pd.DataFrame([{
 }])
 
 results.to_csv(
-    "stage3_corrected_catboost_results.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_corrected_catboost_results.csv"),
     index=False
 )
 
 print("\nMODEL SAVED SUCCESSFULLY")
 print("CORRECTED CATBOOST TRAINING COMPLETED")
+
+

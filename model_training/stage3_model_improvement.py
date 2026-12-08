@@ -1,3 +1,4 @@
+﻿from pathlib import Path
 import pandas as pd
 import numpy as np
 
@@ -16,7 +17,7 @@ from sklearn.metrics import (
 )
 
 # Load the dataset
-df = pd.read_csv("BRFSS_2022_Feature_Engineered.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Feature_Engineered.csv")
 
 # Remove missing target values
 data = df.dropna(subset=["Risk_Category"]).copy()
@@ -278,7 +279,7 @@ print(confusion_matrix(y_val, y_pred_lgb))
 
 # Save trained model
 lgb_model.booster_.save_model(
-    "stage3_lightgbm_experiment.txt"
+    str(Path(__file__).resolve().parents[1] / "models" / "stage3_lightgbm_experiment.txt")
 )
 
 # Save evaluation results
@@ -290,9 +291,10 @@ results = pd.DataFrame({
 })
 
 results.to_csv(
-    "stage3_lightgbm_results.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_lightgbm_results.csv"),
     index=False
 )
 
 print("\nLightGBM model saved successfully!")
 print("LightGBM results saved successfully!")
+

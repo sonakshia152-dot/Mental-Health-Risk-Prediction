@@ -1,7 +1,8 @@
+﻿from pathlib import Path
 import pandas as pd
 
 # Load the complete feature-engineered dataset
-df = pd.read_csv("BRFSS_2022_Feature_Engineered.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Feature_Engineered.csv")
 
 # Check dataset size
 print("Dataset Shape:", df.shape)
@@ -312,12 +313,12 @@ import joblib
 
 joblib.dump(
     logistic_model,
-    "stage3_logistic_regression.joblib"
+    str(Path(__file__).resolve().parents[1] / "models" / "stage3_logistic_regression.joblib")
 )
 
 joblib.dump(
     random_forest_model,
-    "stage3_random_forest.joblib"
+    str(Path(__file__).resolve().parents[1] / "models" / "stage3_random_forest.joblib")
 )
 
 print("\nBOTH MODELS SAVED SUCCESSFULLY!")
@@ -342,8 +343,9 @@ comparison = pd.DataFrame({
     ]
 })
 
-comparison.to_csv("stage3_model_comparison.csv", index=False)
+comparison.to_csv(str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_model_comparison.csv"), index=False)
 
 print("\nMODEL COMPARISON")
 print(comparison)
 print("\nComparison CSV saved successfully!")
+

@@ -1,9 +1,10 @@
+﻿from pathlib import Path
 import pandas as pd
 import numpy as np
 
 # Load original dataset
 df = pd.read_csv(
-    r"C:\Users\sonak\OneDrive\Desktop\brfss2022.csv",
+    Path(__file__).resolve().parents[1] / "data" / "raw" / "brfss2022.csv",
     low_memory=False
 )
 
@@ -211,12 +212,12 @@ print(final_data["Risk_Category"].value_counts())
 # ==========================================
 
 final_data.to_csv(
-    "BRFSS_2022_Expanded.csv",
+    Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Expanded.csv",
     index=False
 )
 
 feature_quality.to_csv(
-    "stage3_expanded_feature_report.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_expanded_feature_report.csv"),
     index=False
 )
 
@@ -238,9 +239,11 @@ corrected_data = final_data.drop(
 assert corrected_data.shape == (436065, 32)
 
 corrected_data.to_csv(
-    "BRFSS_2022_Corrected.csv",
+    Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Corrected.csv",
     index=False
 )
 
 print("\nCORRECTED DATASET RECOVERED")
 print("Dataset shape:", corrected_data.shape)
+
+

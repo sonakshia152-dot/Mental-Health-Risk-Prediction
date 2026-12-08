@@ -1,3 +1,4 @@
+﻿from pathlib import Path
 import pandas as pd
 import numpy as np
 
@@ -13,7 +14,7 @@ from sklearn.metrics import (
 )
 
 # Load corrected dataset
-df = pd.read_csv("BRFSS_2022_Corrected.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Corrected.csv")
 
 X = df.drop(columns=["Risk_Category"])
 y = df["Risk_Category"]
@@ -58,7 +59,7 @@ X_train, X_val, y_train, y_val = train_test_split(
 
 # Load trained model
 model = CatBoostClassifier()
-model.load_model("stage3_corrected_catboost.cbm")
+model.load_model(str(Path(__file__).resolve().parents[1] / "models" / "stage3_corrected_catboost.cbm"))
 
 print("Model loaded successfully")
 
@@ -152,14 +153,16 @@ print(confusion_matrix(
 
 # Save all experiment results
 results_df.to_csv(
-    "stage3_threshold_optimization_results.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_threshold_optimization_results.csv"),
     index=False
 )
 
 # Save best configuration
 results_df.head(1).to_csv(
-    "stage3_best_threshold_configuration.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_best_threshold_configuration.csv"),
     index=False
 )
 
 print("\nTHRESHOLD OPTIMIZATION COMPLETED")
+
+

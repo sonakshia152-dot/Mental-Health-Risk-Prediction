@@ -1,3 +1,4 @@
+﻿from pathlib import Path
 import pandas as pd
 import numpy as np
 
@@ -12,7 +13,7 @@ from sklearn.metrics import (
 )
 
 # Load corrected dataset
-df = pd.read_csv("BRFSS_2022_Corrected.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Corrected.csv")
 
 X = df.drop(columns=["Risk_Category"])
 y = df["Risk_Category"]
@@ -203,13 +204,15 @@ print(confusion_matrix(
 ))
 
 # Save trained models
-model_1.save_model("stage3_ordinal_model_1.cbm")
-model_2.save_model("stage3_ordinal_model_2.cbm")
+model_1.save_model(str(Path(__file__).resolve().parents[1] / "models" / "stage3_ordinal_model_1.cbm"))
+model_2.save_model(str(Path(__file__).resolve().parents[1] / "models" / "stage3_ordinal_model_2.cbm"))
 
 # Save results
 results_df.to_csv(
-    "stage3_ordinal_results.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_ordinal_results.csv"),
     index=False
 )
 
 print("\nORDINAL CLASSIFICATION COMPLETED")
+
+

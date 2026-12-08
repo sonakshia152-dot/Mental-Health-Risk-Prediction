@@ -1,3 +1,4 @@
+﻿from pathlib import Path
 import pandas as pd
 import numpy as np
 
@@ -12,7 +13,7 @@ from sklearn.metrics import (
 )
 
 # Load corrected dataset
-df = pd.read_csv("BRFSS_2022_Corrected.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Corrected.csv")
 
 X = df.drop(columns=["Risk_Category"])
 y = df["Risk_Category"]
@@ -56,7 +57,7 @@ print("Testing records:", len(X_test))
 model = CatBoostClassifier()
 
 model.load_model(
-    "stage3_corrected_catboost.cbm"
+    str(Path(__file__).resolve().parents[1] / "models" / "stage3_corrected_catboost.cbm")
 )
 
 # Generate prediction probabilities
@@ -126,7 +127,7 @@ results = pd.DataFrame([{
 }])
 
 results.to_csv(
-    "stage3_final_test_results.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_final_test_results.csv"),
     index=False
 )
 
@@ -135,7 +136,7 @@ pd.DataFrame(
     cm,
     index=labels,
     columns=labels
-).to_csv("stage3_final_confusion_matrix.csv")
+).to_csv(str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_final_confusion_matrix.csv"))
 
 # Save classification report
 report = classification_report(
@@ -145,8 +146,10 @@ report = classification_report(
 )
 
 pd.DataFrame(report).transpose().to_csv(
-    "stage3_final_classification_report.csv"
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_final_classification_report.csv")
 )
 
 print("\nFINAL RESULTS SAVED SUCCESSFULLY")
 print("FINAL MODEL EVALUATION COMPLETED")
+
+

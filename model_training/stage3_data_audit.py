@@ -1,9 +1,10 @@
+﻿from pathlib import Path
 import pandas as pd
 import numpy as np
 
 # Load both datasets
-cleaned = pd.read_csv("BRFSS_2022_Cleaned.csv")
-engineered = pd.read_csv("BRFSS_2022_Feature_Engineered.csv")
+cleaned = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Cleaned.csv")
+engineered = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Feature_Engineered.csv")
 
 # Check dataset dimensions
 print("\nDATASET COMPARISON")

@@ -1,3 +1,4 @@
+﻿from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -6,7 +7,7 @@ from catboost import CatBoostClassifier
 # Load previously trained model
 model = CatBoostClassifier()
 
-model.load_model("stage3_corrected_catboost.cbm")
+model.load_model(str(Path(__file__).resolve().parents[1] / "models" / "stage3_corrected_catboost.cbm"))
 
 print("Model loaded successfully")
 
@@ -39,7 +40,7 @@ print(feature_importance.tail(10).to_string(index=False))
 
 # Save feature importance report
 feature_importance.to_csv(
-    "stage3_feature_importance.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_feature_importance.csv"),
     index=False
 )
 
@@ -63,10 +64,11 @@ plt.title("CatBoost - Top 20 Important Features")
 plt.tight_layout()
 
 plt.savefig(
-    "stage3_feature_importance.png",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_feature_importance.png"),
     dpi=300
 )
 
 print("\nFEATURE IMPORTANCE ANALYSIS COMPLETED")
 
 plt.show()
+

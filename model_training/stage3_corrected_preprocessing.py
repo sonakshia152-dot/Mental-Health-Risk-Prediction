@@ -1,3 +1,4 @@
+﻿from pathlib import Path
 import pandas as pd
 import numpy as np
 
@@ -12,7 +13,7 @@ from sklearn.metrics import (
 )
 
 # Load corrected dataset
-df = pd.read_csv("BRFSS_2022_Corrected.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "BRFSS_2022_Corrected.csv")
 
 print("Dataset shape:", df.shape)
 
@@ -133,7 +134,7 @@ print("\nBest iteration:",
 
 # Save trained model
 model.save_model(
-    "stage3_corrected_catboost.cbm"
+    str(Path(__file__).resolve().parents[1] / "models" / "stage3_corrected_catboost.cbm")
 )
 
 # Save performance results
@@ -146,9 +147,11 @@ results = pd.DataFrame([{
 }])
 
 results.to_csv(
-    "stage3_corrected_catboost_results.csv",
+    str(Path(__file__).resolve().parents[1] / "generated_results" / "stage3_corrected_catboost_results.csv"),
     index=False
 )
 
 print("\nMODEL SAVED SUCCESSFULLY")
 print("CORRECTED CATBOOST TRAINING COMPLETED")
+
+

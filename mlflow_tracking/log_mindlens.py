@@ -1,4 +1,4 @@
-import mlflow
+﻿import mlflow
 from pathlib import Path
 
 # Connect to MLflow server
@@ -51,7 +51,7 @@ with mlflow.start_run(run_name="Threshold Optimized CatBoost"):
     ]
 
     for filename in files:
-        file_path = project / filename
+        file_path = project / filename if filename.endswith(".cbm") else project.parent / "evaluation_results" / filename
 
         if file_path.exists():
             mlflow.log_artifact(str(file_path))
